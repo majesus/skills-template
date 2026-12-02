@@ -544,6 +544,7 @@ function renderUploads() {
     const files = Array.from(uploads.values()).filter((item) => item.folder === folder)
       .sort((a, b) => a.path.localeCompare(b.path, "es"));
     $("#count-" + folder).textContent = files.length;
+    $("#count-" + folder).closest("li").classList.toggle("empty", files.length === 0);
     for (const item of files) {
       const row = document.createElement("li");
       const name = document.createElement("span");
@@ -626,7 +627,6 @@ async function exportZip() {
     const zip = new JSZip();
     const root = zip.folder(name);
     root.file("SKILL.md", skillFile());
-    for (const folder of Object.keys(folders)) root.folder(folder);
     const files = Array.from(uploads.values());
     await Promise.all(files.map(async (item) => {
       root.file(item.path, await item.file.arrayBuffer());

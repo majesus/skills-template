@@ -218,6 +218,12 @@ select[data-mine] { background-color: #f7dcd9; border-color: var(--red); }
 .table-form { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 10px; padding: 9px 10px; border-bottom: 1px solid var(--rule); background: #f7dcd9; }
 .table-form label { margin: 0; font-size: 14px; }
 .table-form input { width: 64px; border: 1px solid #ada99f; padding: 6px 8px; background: #fff; }
+.guide-figure { margin: 12px 0; }
+.guide-figure img { display: block; width: 100%; height: auto; border: 1px solid var(--rule); }
+.guide-figure figcaption { font-size: 13px; color: var(--muted); margin-top: 6px; }
+.install-guide a { color: var(--red); font-weight: 700; }
+.tree li.empty { color: var(--muted); }
+.tree li.empty .tree-count::after { content: " · no se incluye"; font-size: 11px; }
 .draft-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 14px; padding: 12px 16px; border: 1px solid var(--rule); background: #eeece4; }
 .draft-title { font: 700 12px var(--mono); letter-spacing: .075em; text-transform: uppercase; margin: 0 6px 0 0; color: var(--muted); }
 .draft-bar .button { background: var(--white); }

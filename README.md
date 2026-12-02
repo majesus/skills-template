@@ -9,7 +9,7 @@ Todo se ejecuta en el navegador. Ningún texto ni archivo se envía a un servido
 1. **Identidad.** Nombre de la carpeta (minúsculas, números y guiones; hasta 64 caracteres; sin las palabras reservadas «anthropic» ni «claude») y descripción (hasta 1024 caracteres; sin `<` ni `>`). La descripción es lo único que Claude lee para decidir si activa la skill.
 2. **Test de decisión.** Seis preguntas con una pregunta filtro (¿se repite la tarea?) y un requisito (confidencialidad, decisiones sobre personas, revisión humana). El veredicto distingue entre skill, acotar primero, prompt convencional y no automatizar.
 3. **Redacción.** Editor visual o Markdown con los seis apartados del método: Tarea, Cuándo se usa, Qué necesita, Qué hace, Qué entrega y Qué no debe hacer. Incluye guía y ejemplo por apartado.
-4. **Archivos y ZIP.** Archivos de apoyo en `references/`, `assets/` y `scripts/`; vista previa del `SKILL.md` con su encabezado YAML; copia, descarga del `SKILL.md` y descarga del ZIP con la carpeta de la skill como raíz.
+4. **Archivos y ZIP.** Archivos de apoyo en `references/`, `assets/` y `scripts/`; vista previa del `SKILL.md` con su encabezado YAML; copia, descarga del `SKILL.md` y descarga del ZIP con la carpeta de la skill, que solo incluye las subcarpetas con archivos.
 5. **Buenas prácticas.** Guía básica de nueve pautas para diseñar una skill, adaptada de la documentación oficial de Anthropic (véase «Fuente»), con indicaciones para aplicarlas en el taller.
 
 ## Funciones añadidas en la versión 2
@@ -29,6 +29,7 @@ styles.css        estilos
 criteria.js       preguntas del test, veredictos y apartados del método
 ejemplo.js        skill de ejemplo lectura-kpi-ventas
 app.js            lógica de la aplicación
+img/              capturas de la guía «Cómo probarla en Claude»
 vendor/           marked, DOMPurify, Turndown (+ GFM) y JSZip, con sus licencias en vendor/licenses/
 .nojekyll         evita el procesado Jekyll en GitHub Pages
 ```

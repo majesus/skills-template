@@ -135,18 +135,23 @@
 
         <section id="paquete" class="module" aria-labelledby="package-title" hidden>
           <h2 id="package-title" tabindex="-1">Archivos y ZIP</h2>
-          <p class="intro">Añade los materiales que usará la skill. El ZIP incluye la carpeta principal, el archivo <code>SKILL.md</code> y las tres subcarpetas, aunque estén vacías.</p>
+          <p class="intro">Añade los materiales que usará la skill. El ZIP incluye la carpeta principal, el archivo <code>SKILL.md</code> y solo las subcarpetas que contengan archivos.</p>
           <div id="file-folders"></div>
           <details class="file-preview"><summary>Ver el SKILL.md completo</summary><pre id="complete-source" tabindex="0"></pre></details>
           <details class="install-guide">
             <summary>Cómo probarla en Claude</summary>
             <h3>Ruta A · Instalarla</h3>
-            <ol>
-              <li>Comprueba que está activado el ajuste <strong>Code execution and file creation</strong> (en algunas versiones, <em>Create and edit files</em>), en <em>Settings › Capabilities</em>.</li>
-              <li>Abre <em>Customize › Skills</em>, pulsa <strong>«+»</strong> y elige <strong>Upload a skill</strong>.</li>
-              <li>Sube el ZIP descargado sin descomprimirlo. La carpeta de la skill ya va como raíz del archivo, que es lo que Claude espera.</li>
-              <li>Prueba cada petición en un chat nuevo y comprueba que la skill se activa solo cuando debe.</li>
-            </ol>
+            <p>El nombre y la ubicación de la opción para subir una skill cambian según la versión de la aplicación, por lo que conviene guiarse por las capturas y por la <a href="https://support.claude.com/en/articles/12512180-use-skills-in-claude" lang="en">documentación oficial de Claude</a>. En la versión de escritorio de las capturas, la sección se llama <strong>Plugins</strong> y está en la barra lateral; el filtro <strong>Skills</strong> separa las skills de los conectores, y el botón <strong>Agregar</strong> abre un menú con la opción <strong>Subir plugin</strong>, que es la que permite seleccionar el ZIP. En otras versiones, la misma función puede aparecer como <em>Customize › Skills</em> con el botón <em>Upload a skill</em>.</p>
+            <figure class="guide-figure">
+              <img src="img/claude-plugins-skills.png" width="1429" height="1122" loading="lazy" alt="Captura de la aplicación de escritorio de Claude. En la barra lateral izquierda aparece seleccionada la sección Plugins. En el panel principal hay un buscador, los filtros Todo, Conectores y Skills, y un botón negro Agregar con una flecha.">
+              <figcaption>Sección <strong>Plugins</strong>, con los filtros <em>Todo</em>, <em>Conectores</em> y <em>Skills</em> y el botón <em>Agregar</em>.</figcaption>
+            </figure>
+            <figure class="guide-figure">
+              <img src="img/claude-agregar-subir-plugin.png" width="1431" height="1123" loading="lazy" alt="Captura del menú desplegable del botón Agregar. Muestra las opciones Subir plugin, Agregar conector personalizado, Agregar otra cuenta, Crear un plugin, Crear con Claude y Agregar marketplace. El cursor señala Subir plugin.">
+              <figcaption>Menú <em>Agregar</em>: la opción <strong>Subir plugin</strong> permite elegir el ZIP descargado.</figcaption>
+            </figure>
+            <p>Antes de subirla, comprueba que está activada la ejecución de código en <em>Settings › Capabilities</em> (el ajuste puede llamarse <em>Code execution and file creation</em> o <em>Create and edit files</em>). Como recomendación, el ZIP debe contener una carpeta con el mismo nombre que el campo <code>name</code> y, dentro, el archivo <code>SKILL.md</code>; el taller lo genera así. Si la aplicación rechaza el archivo, revisa el nombre y la descripción en el módulo 01.</p>
+            <p>Una vez subida, comprueba que aparece en la lista de skills y pruébala en un chat nuevo: primero con una petición que debería activarla y después con otra parecida que debería quedar fuera.</p>
             <h3>Ruta B · Probarla sin instalar</h3>
             <p>Copia el <code>SKILL.md</code> con el botón inferior, pégalo al inicio de un chat nuevo precedido de una indicación como «Sigue este procedimiento para la petición que te daré a continuación» y añade después la petición de prueba.</p>
           </details>
