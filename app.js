@@ -67,10 +67,10 @@ const defaultDescriptionHelp = "Indica qué hace y cuándo se usa. Si hay una pe
 function nameProblem(name) {
   if (name === "" || validName(name)) return "";
   if (reservedName(name)) return "El nombre no puede contener las palabras reservadas «anthropic» ni «claude».";
-  if (/[A-ZÁÉÍÓÚÑ]/.test(name)) return "Usa solo minúsculas, como lectura-kpi-ventas.";
-  if (/[áéíóúñü]/.test(name)) return "Evita tildes y eñes en el nombre de la carpeta, como lectura-kpi-ventas.";
-  if (/\s/.test(name)) return "Sustituye los espacios por guiones, como lectura-kpi-ventas.";
-  return "Usa un nombre como lectura-kpi-ventas: minúsculas, números y guiones simples, sin guion al principio ni al final.";
+  if (/[A-ZÁÉÍÓÚÑ]/.test(name)) return "Usa solo minúsculas, como nombre-de-la-skill.";
+  if (/[áéíóúñü]/.test(name)) return "Evita tildes y eñes en el nombre de la carpeta, como nombre-de-la-skill.";
+  if (/\s/.test(name)) return "Sustituye los espacios por guiones, como nombre-de-la-skill.";
+  return "Usa un nombre como nombre-de-la-skill: minúsculas, números y guiones simples, sin guion al principio ni al final.";
 }
 const descriptionProblem = (text) => /[<>]/.test(text) ? "La descripción no puede contener los signos < ni >." : "";
 function updateIdentity() {

@@ -56,10 +56,10 @@
           <h2 id="identity-title" tabindex="-1">Identidad de la skill</h2>
           <p class="intro">Define el nombre de la carpeta y la descripción que usará el asistente para decidir cuándo activar la skill. Antes de empezar, puedes repasar las <a href="#practicas">buenas prácticas</a>.</p>
           <label for="skill-name">Nombre</label>
-          <input id="skill-name" type="text" placeholder="lectura-kpi-ventas" maxlength="64" autocomplete="off" spellcheck="false" aria-describedby="name-help">
+          <input id="skill-name" type="text" placeholder="Minúsculas y guiones, sin espacios" maxlength="64" autocomplete="off" spellcheck="false" aria-describedby="name-help">
           <p id="name-help" class="help">Hasta 64 caracteres. Usa minúsculas, números y guiones simples.</p>
           <div class="label-row"><label for="description">Descripción</label><span id="char-count" class="micro">0 / 1024</span></div>
-          <textarea id="description" rows="4" maxlength="1024" placeholder="Redacta una nota semanal a partir de una tabla de ventas. Úsala cuando se pida resumir los indicadores de la semana." aria-describedby="desc-help"></textarea>
+          <textarea id="description" rows="4" maxlength="1024" placeholder="Explica qué hace la skill y cuándo debe usarse, en menos de 1024 caracteres" aria-describedby="desc-help"></textarea>
           <p id="desc-help" class="help">Indica qué hace y cuándo se usa. Si hay una petición parecida que debe quedar fuera, inclúyela.</p>
           <div class="module-actions"><button type="button" class="button" data-load-sample>Cargar el ejemplo del seminario</button><a class="button button-red" href="#decision">Continuar al test</a></div>
         </section>
@@ -71,7 +71,7 @@
           <select id="example"><option value="">Tarea propia</option></select>
           <button type="button" class="mine-chip" id="mine-chip" hidden></button>
           <label for="task">La tarea en una frase</label>
-          <input id="task" type="text" placeholder="Comentar el cuadro de mando de ventas cada lunes">
+          <input id="task" type="text" placeholder="Una frase que describa la tarea">
           <p id="answered" class="micro question-progress"></p>
           <div id="questions"></div>
           <div id="verdict" class="verdict" aria-live="polite">
