@@ -250,3 +250,4 @@ select[data-mine] { background-color: #f7dcd9; border-color: var(--red); }
   .practices > li { padding-left: 44px; }
   .practices > li::before { width: 32px; height: 32px; font-size: 13px; }
 }
+.footer .credit { flex-basis: 100%; margin: 4px 0 0; font-size: 13px; color: var(--muted); }
