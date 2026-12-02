@@ -10,10 +10,11 @@ Todo se ejecuta en el navegador. Ningún texto ni archivo se envía a un servido
 2. **Test de decisión.** Seis preguntas con una pregunta filtro (¿se repite la tarea?) y un requisito (confidencialidad, decisiones sobre personas, revisión humana). El veredicto distingue entre skill, acotar primero, prompt convencional y no automatizar.
 3. **Redacción.** Editor visual o Markdown con los seis apartados del método: Tarea, Cuándo se usa, Qué necesita, Qué hace, Qué entrega y Qué no debe hacer. Incluye guía y ejemplo por apartado.
 4. **Archivos y ZIP.** Archivos de apoyo en `references/`, `assets/` y `scripts/`; vista previa del `SKILL.md` con su encabezado YAML; copia, descarga del `SKILL.md` y descarga del ZIP con la carpeta de la skill como raíz.
+5. **Buenas prácticas.** Guía básica de nueve pautas para diseñar una skill, adaptada de la documentación oficial de Anthropic (véase «Fuente»), con indicaciones para aplicarlas en el taller.
 
 ## Funciones añadidas en la versión 2
 
-- **Panel de revisión** con nueve criterios que se actualizan al escribir: nombre válido, descripción con uso y exclusión, veredicto del test, seis apartados redactados, pasos numerados, límites, coherencia entre archivos citados y archivos subidos, y extensión inferior a 500 líneas. Cada criterio enlaza con el módulo que lo resuelve; las pestañas marcan los módulos completados.
+- **Panel de revisión** con diez criterios que se actualizan al escribir: nombre válido, descripción con uso y exclusión y sin primera ni segunda persona, veredicto del test, seis apartados redactados, pasos numerados, límites, coherencia entre archivos citados y archivos subidos, y extensión inferior a 500 líneas. Cada criterio enlaza con el módulo que lo resuelve; las pestañas marcan los módulos completados.
 - **Ejemplo del seminario** (`lectura-kpi-ventas`): carga la skill de lectura de indicadores comerciales con sus dos archivos de apoyo (`references/definiciones-kpi.md` y `assets/plantilla-lectura.md`). Los datos corresponden a una empresa ficticia.
 - **Importación** de un ZIP de skill o de un `SKILL.md`, para revisar o modificar una skill existente.
 - **Empezar de nuevo**, con confirmación, y **Añadir los apartados que falten** en el editor.
@@ -36,12 +37,11 @@ vendor/           marked, DOMPurify, Turndown (+ GFM) y JSZip, con sus licencias
 
 Basta con abrir `index.html` en el navegador. Si el navegador restringe IndexedDB en `file://`, sirve la carpeta con un servidor estático, por ejemplo `python -m http.server`, y abre `http://localhost:8000`.
 
-## Publicación en GitHub Pages
+## Fuente de la guía de buenas prácticas
 
-1. En el repositorio, abre **Settings › Pages**.
-2. En **Build and deployment › Source**, elige **Deploy from a branch**.
-3. Selecciona la rama `main` y la carpeta `/ (root)`, y pulsa **Save**.
-4. Tras uno o dos minutos, la aplicación queda disponible en `https://majesus.github.io/skills-template/`.
+Anthropic. (s. f.). *Skill authoring best practices*. Claude Platform Docs. https://platform.claude.com/docs/en/agents-and-tools/agent-skills/best-practices. Consultado el 2 de diciembre de 2026.
+
+El módulo 05 es una selección y adaptación libre al español, no una traducción oficial; ante cualquier discrepancia, prevalece la documentación original.
 
 ## Licencias de terceros
 

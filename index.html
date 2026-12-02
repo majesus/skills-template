@@ -47,13 +47,14 @@
       <a href="#decision" data-step="decision"><span>02</span> Test de decisión</a>
       <a href="#redaccion" data-step="redaccion"><span>03</span> Redacción</a>
       <a href="#paquete" data-step="paquete"><span>04</span> Archivos y ZIP</a>
+      <a href="#practicas" data-step="practicas"><span>05</span> Buenas prácticas</a>
     </nav>
 
     <div class="workbench">
       <div class="modules">
         <section id="identidad" class="module" aria-labelledby="identity-title">
           <h2 id="identity-title" tabindex="-1">Identidad de la skill</h2>
-          <p class="intro">Define el nombre de la carpeta y la descripción que usará el asistente para decidir cuándo activar la skill.</p>
+          <p class="intro">Define el nombre de la carpeta y la descripción que usará el asistente para decidir cuándo activar la skill. Antes de empezar, puedes repasar las <a href="#practicas">buenas prácticas</a>.</p>
           <label for="skill-name">Nombre</label>
           <input id="skill-name" type="text" placeholder="lectura-kpi-ventas" maxlength="64" autocomplete="off" spellcheck="false" aria-describedby="name-help">
           <p id="name-help" class="help">Hasta 64 caracteres. Usa minúsculas, números y guiones simples.</p>
@@ -138,6 +139,62 @@
             <p>Copia el <code>SKILL.md</code> con el botón inferior, pégalo al inicio de un chat nuevo precedido de una indicación como «Sigue este procedimiento para la petición que te daré a continuación» y añade después la petición de prueba.</p>
           </details>
           <div class="module-actions"><button type="button" class="button" id="copy-skill">Copiar SKILL.md</button><button type="button" class="button" id="download-skill">Descargar SKILL.md</button><button class="button button-red" type="button" data-export><span class="download-icon" aria-hidden="true">↓</span> Descargar ZIP</button></div>
+        </section>
+        <section id="practicas" class="module" aria-labelledby="practices-title" hidden>
+          <h2 id="practices-title" tabindex="-1">Buenas prácticas</h2>
+          <p class="intro">Nueve pautas básicas para diseñar una skill que Claude active cuando debe y siga sin ambigüedad. Son una adaptación resumida, no una traducción, de la guía oficial de Anthropic; cada pauta indica cómo aplicarla en este taller.</p>
+          <ol class="practices">
+            <li>
+              <h3>Escribir solo lo que Claude no sabe</h3>
+              <p>La ventana de contexto es compartida: al iniciar una conversación Claude solo carga el nombre y la descripción de cada skill, y lee el <code>SKILL.md</code> cuando la petición lo requiere. Cada párrafo compite con el resto de la conversación. Conviene preguntarse si Claude necesita esa explicación o ya la conoce; definir qué es una tabla de ventas, por ejemplo, ocupa espacio sin aportar nada.</p>
+              <p class="apply"><strong>En el taller:</strong> redacta cada apartado con frases operativas y deja fuera las explicaciones generales.</p>
+            </li>
+            <li>
+              <h3>Una descripción que diga qué hace y cuándo usarla</h3>
+              <p>Claude elige entre todas las skills disponibles leyendo solo su descripción. Debe nombrar la tarea, las situaciones que la activan y los términos que usaría quien la pide. Se redacta en tercera persona o de forma impersonal («Redacta la lectura…»), nunca «Puedo ayudarte…» ni «Puedes usarla para…», porque se inserta en las instrucciones del sistema. Las descripciones vagas («Ayuda con documentos», «Procesa datos») impiden la activación correcta.</p>
+              <p class="apply"><strong>En el taller:</strong> módulo 01. Añade una exclusión explícita («No usar para…») para las peticiones parecidas que deben quedar fuera.</p>
+            </li>
+            <li>
+              <h3>Un nombre específico y válido</h3>
+              <p>El nombre admite solo minúsculas, números y guiones, con un máximo de 64 caracteres, y no puede contener «anthropic» ni «claude». La guía recomienda nombres que describan la actividad (en inglés, la forma en gerundio, como <code>processing-pdfs</code>) y desaconseja los genéricos como <code>helper</code>, <code>utils</code> o <code>datos</code>. En español, un sustantivo de acción cumple la misma función: <code>lectura-kpi-ventas</code>.</p>
+              <p class="apply"><strong>En el taller:</strong> el módulo 01 valida el formato; la especificidad depende de quien redacta.</p>
+            </li>
+            <li>
+              <h3>Ajustar la libertad a la fragilidad de la tarea</h3>
+              <p>Si varios enfoques son válidos, bastan indicaciones generales. Si existe un patrón preferido, conviene una plantilla o pasos con parámetros. Si un error es costoso o el orden importa, las instrucciones deben ser exactas. La guía lo compara con un puente estrecho entre precipicios, que exige barandillas, frente a un campo abierto, donde basta señalar la dirección.</p>
+              <p class="apply"><strong>En el taller:</strong> «Qué hace» y «Qué entrega» son los apartados donde se fija ese grado de libertad.</p>
+            </li>
+            <li>
+              <h3>El SKILL.md como índice: divulgación progresiva</h3>
+              <p>El cuerpo del <code>SKILL.md</code> debe mantenerse por debajo de 500 líneas y remitir al detalle en archivos aparte, que Claude lee solo cuando los necesita. Las referencias deben estar a un único nivel desde el <code>SKILL.md</code>: si un archivo remite a otro que remite a un tercero, Claude puede leerlos de forma incompleta. Un archivo de referencia de más de 100 líneas debe empezar con un índice.</p>
+              <p class="apply"><strong>En el taller:</strong> módulo 04. Sube definiciones y políticas a <code>references/</code> y plantillas a <code>assets/</code>, y cita cada archivo en el procedimiento.</p>
+            </li>
+            <li>
+              <h3>Pasos numerados y comprobación</h3>
+              <p>Las tareas complejas se dividen en pasos secuenciales. En las críticas conviene un bucle de verificación: comprobar el resultado, corregir los errores y repetir hasta superar la comprobación. Una lista de control que Claude pueda copiar y marcar ayuda a no saltarse pasos.</p>
+              <p class="apply"><strong>En el taller:</strong> «Qué hace» como lista numerada; el ejemplo termina con «Cifras comprobadas con la tabla: N de 3».</p>
+            </li>
+            <li>
+              <h3>Plantillas y ejemplos de entrada y salida</h3>
+              <p>Cuando el formato importa, una plantilla estricta evita variaciones; cuando conviene adaptarse, una plantilla orientativa basta. Los pares de entrada y salida transmiten el estilo esperado con más claridad que una descripción en abstracto.</p>
+              <p class="apply"><strong>En el taller:</strong> guarda la plantilla en <code>assets/</code> y uno o dos ejemplos resueltos en <code>references/</code>.</p>
+            </li>
+            <li>
+              <h3>Coherencia y vigencia del contenido</h3>
+              <p>Cada concepto debe nombrarse siempre con el mismo término, sin alternar sinónimos. Hay que evitar instrucciones que caducan con una fecha («antes de agosto, usa…»): el método vigente va en el texto principal. Es preferible una opción por defecto a una lista de alternativas, y las rutas se escriben con barra normal (<code>references/definiciones.md</code>), no con la barra invertida de Windows.</p>
+              <p class="apply"><strong>En el taller:</strong> revisa el texto completo en «Ver el SKILL.md completo» antes de descargar.</p>
+            </li>
+            <li>
+              <h3>Evaluar antes y después de escribir</h3>
+              <p>La guía propone empezar por las pruebas: pedir la tarea a Claude sin la skill para ver dónde falla, diseñar al menos tres escenarios que cubran esos fallos, redactar las instrucciones mínimas para resolverlos y comparar con el resultado inicial. Después, probar la skill en conversaciones nuevas con tareas reales, observar qué archivos lee y cuáles ignora, y comprobarla con los modelos que se vayan a utilizar.</p>
+              <p class="apply"><strong>En el taller:</strong> el test del módulo 02 decide si merece la pena; la guía «Cómo probarla en Claude» del módulo 04 indica cómo ensayarla.</p>
+            </li>
+          </ol>
+          <div class="source-note">
+            <p><strong>Fuente.</strong> Anthropic. (s. f.). <cite lang="en">Skill authoring best practices</cite>. Claude Platform Docs. <a href="https://platform.claude.com/docs/en/agents-and-tools/agent-skills/best-practices" lang="en">https://platform.claude.com/docs/en/agents-and-tools/agent-skills/best-practices</a>. Consultado el 2 de diciembre de 2026.</p>
+            <p>Selección y adaptación libre al español para este taller. No es una traducción oficial; ante cualquier discrepancia, prevalece la documentación original.</p>
+          </div>
+          <div class="module-actions"><a class="button button-red" href="#identidad">Empezar por la identidad</a></div>
         </section>
       </div>
 

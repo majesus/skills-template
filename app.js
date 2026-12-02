@@ -596,6 +596,11 @@ function qualityChecks() {
       title: "La descripción marca qué queda fuera",
       detail: "Una exclusión evita activaciones por error con peticiones parecidas."
     }, {
+      ok: description !== "" && !/(\b(puedo|puedes|te ayud\w*|ayudarte|podemos|mi |mis |tu |tus )|úsame)/i.test(description),
+      target: "practicas",
+      title: "La descripción no habla en primera ni segunda persona",
+      detail: "Mejor «Redacta la lectura…» que «Puedo ayudarte…»: se inserta en las instrucciones del sistema."
+    }, {
       ok: verdict === "skill", target: "decision",
       title: "El test de decisión recomienda una skill",
       detail: verdict === "pending" ? "Faltan respuestas en el test." : "Veredicto actual: " + verdicts[verdict][0] + "."
@@ -618,7 +623,7 @@ function qualityChecks() {
         : uncited.length ? "Subidos sin citar en SKILL.md: " + uncited.join(", ") + "."
         : "Cada archivo de apoyo se menciona en el procedimiento."
     }, {
-      ok: lines <= 500, target: "redaccion",
+      ok: lines <= 500, target: "practicas",
       title: "Extensión manejable",
       detail: lines + " líneas. Se recomienda no superar 500; lo demás, en references/."
     }
@@ -652,7 +657,7 @@ function renderChecks() {
   const done = {
     identidad: checks[0].ok && checks[1].ok,
     decision: getVerdict(state.answers) !== "pending",
-    redaccion: checks[4].ok,
+    redaccion: checks[5].ok,
     paquete: false
   };
   for (const tab of tabs) {
