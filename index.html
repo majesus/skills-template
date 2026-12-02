@@ -196,6 +196,13 @@
           </div>
           <div class="module-actions"><a class="button button-red" href="#identidad">Empezar por la identidad</a></div>
         </section>
+        <div class="draft-bar" role="group" aria-labelledby="draft-title">
+          <h2 id="draft-title" class="draft-title">Borrador</h2>
+          <button type="button" class="button button-small" data-load-sample>Cargar ejemplo</button>
+          <button type="button" class="button button-small" id="import-button">Importar ZIP o SKILL.md</button>
+          <input type="file" id="import-file" accept=".zip,.md,application/zip,text/markdown" hidden>
+          <button type="button" class="button button-small" id="new-draft">Empezar de nuevo</button>
+        </div>
       </div>
 
       <aside class="sidebar" aria-labelledby="package-map-title">
@@ -213,15 +220,6 @@
         <section class="panel" aria-labelledby="review-title">
           <div class="rail-top"><h2 id="review-title">Revisión</h2><span class="type-tag" id="review-score">0 / 0</span></div>
           <ul class="checks" id="checks"></ul>
-        </section>
-        <section class="panel" aria-labelledby="draft-title">
-          <div class="rail-top"><h2 id="draft-title">Borrador</h2></div>
-          <div class="draft-actions">
-            <button type="button" class="button button-small" data-load-sample>Cargar ejemplo</button>
-            <button type="button" class="button button-small" id="import-button">Importar ZIP o SKILL.md</button>
-            <input type="file" id="import-file" accept=".zip,.md,application/zip,text/markdown" hidden>
-            <button type="button" class="button button-small" id="new-draft">Empezar de nuevo</button>
-          </div>
         </section>
       </aside>
     </div>
