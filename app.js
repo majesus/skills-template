@@ -84,6 +84,7 @@ function updateIdentity() {
   $("#desc-help").textContent = descProblem || defaultDescriptionHelp;
   $("#char-count").textContent = state.description.length + " / 1024";
   $("#tree-name").textContent = (validName(state.name) ? state.name : "mi-skill") + "/";
+  updateMineOption();
   updatePreview();
 }
 
@@ -229,9 +230,43 @@ function syncTask(task, origin) {
   saveDraft();
 }
 
+function mineTask() {
+  const description = state.description.trim();
+  const first = description.split(/(?<=[.!?])\s/)[0].replace(/\.$/, "");
+  return first || state.name.replace(/-/g, " ");
+}
+
+// «Mi skill»: la skill con nombre aparece en el test, resaltada en rojo tenue.
+function updateMineOption() {
+  const name = state.name.trim();
+  let option = exampleField.querySelector("option[data-mine]");
+  if (!name) {
+    if (option) option.remove();
+    if (state.example === "mine") state.example = "";
+  } else {
+    if (!option) {
+      option = new Option("", "mine");
+      option.dataset.mine = "";
+      exampleField.add(option, 1);
+    }
+    option.textContent = "Mi skill · " + name;
+  }
+  exampleField.value = state.example;
+  if (exampleField.value !== state.example) exampleField.value = "";
+  exampleField.toggleAttribute("data-mine", exampleField.value === "mine");
+  const chip = $("#mine-chip");
+  chip.hidden = !name || exampleField.value === "mine";
+  chip.textContent = "Evaluar mi skill: " + name;
+}
+$("#mine-chip").addEventListener("click", () => {
+  exampleField.value = "mine";
+  exampleField.dispatchEvent(new Event("change"));
+});
+
 exampleField.addEventListener("change", () => {
   state.example = exampleField.value;
-  const task = state.example === "" ? "" : examples[Number(state.example)];
+  updateMineOption();
+  const task = state.example === "" ? "" : state.example === "mine" ? mineTask() : examples[Number(state.example)];
   taskField.value = task;
   state.answers = blankAnswers();
   syncTask(task, "test");
@@ -242,6 +277,7 @@ taskField.addEventListener("input", () => {
   if (taskField.value !== state.task) state.answers = blankAnswers();
   state.example = "";
   exampleField.value = "";
+  updateMineOption();
   syncTask(taskField.value, "test");
 });
 $("#reset-test").addEventListener("click", () => {
