@@ -312,6 +312,8 @@ function renderEditor() {
   const visual = state.mode === "visual";
   rich.hidden = !visual;
   $("#toolbar").hidden = !visual;
+  $("#md-tools").hidden = visual;
+  $("#table-form").hidden = true;
   source.hidden = visual;
   $("#visual-mode").setAttribute("aria-pressed", String(visual));
   $("#markdown-mode").setAttribute("aria-pressed", String(!visual));
@@ -389,8 +391,75 @@ function focusSection() {
 }
 $("#find-section").addEventListener("click", focusSection);
 
-const table = "<table><thead><tr><th>Columna 1</th><th>Columna 2</th></tr></thead>" +
-  "<tbody><tr><td>Dato 1</td><td>Dato 2</td></tr><tr><td>Dato 3</td><td>Dato 4</td></tr></tbody></table><p><br></p>";
+const tableForm = $("#table-form");
+const clamp = (field, min, max) => Math.min(max, Math.max(min, Math.round(Number(field.value)) || min));
+function tableSize() {
+  const cols = clamp($("#table-cols"), 1, 8);
+  const rows = clamp($("#table-rows"), 1, 20);
+  $("#table-cols").value = cols;
+  $("#table-rows").value = rows;
+  return { cols, rows };
+}
+function tableHtml({ cols, rows }) {
+  const cells = (tag, label, row) => Array.from({ length: cols }, (_, i) =>
+    "<" + tag + ">" + label + (tag === "th" ? " " + (i + 1) : " " + (row * cols + i + 1)) + "</" + tag + ">").join("");
+  return "<table><thead><tr>" + cells("th", "Columna") + "</tr></thead><tbody>" +
+    Array.from({ length: rows }, (_, row) => "<tr>" + cells("td", "Dato", row) + "</tr>").join("") +
+    "</tbody></table><p><br></p>";
+}
+function tableMarkdown({ cols, rows }) {
+  const line = (cells) => "| " + cells.join(" | ") + " |";
+  const header = line(Array.from({ length: cols }, (_, i) => "Columna " + (i + 1)));
+  const rule = line(Array.from({ length: cols }, () => "---"));
+  const body = Array.from({ length: rows }, (_, row) =>
+    line(Array.from({ length: cols }, (_, i) => "Dato " + (row * cols + i + 1))));
+  return [header, rule, ...body].join("\n");
+}
+function openTableForm() {
+  tableForm.hidden = false;
+  $("#table-cols").focus();
+  $("#table-cols").select();
+}
+function closeTableForm(returnFocus = true) {
+  tableForm.hidden = true;
+  if (!returnFocus) return;
+  (state.mode === "markdown" ? source : rich).focus();
+}
+$("#table-cancel").addEventListener("click", () => closeTableForm());
+tableForm.addEventListener("keydown", (event) => { if (event.key === "Escape") closeTableForm(); });
+$("#md-table").addEventListener("click", openTableForm);
+tableForm.addEventListener("submit", (event) => {
+  event.preventDefault();
+  const size = tableSize();
+  if (state.mode === "markdown") {
+    const start = source.selectionStart ?? source.value.length;
+    const end = source.selectionEnd ?? start;
+    const before = source.value.slice(0, start);
+    const after = source.value.slice(end);
+    const lead = before === "" || before.endsWith("\n\n") ? "" : before.endsWith("\n") ? "\n" : "\n\n";
+    const trail = after === "" || after.startsWith("\n\n") ? "\n" : after.startsWith("\n") ? "\n\n" : "\n\n";
+    const text = lead + tableMarkdown(size) + trail;
+    source.value = before + text + after;
+    tableForm.hidden = true;
+    source.focus();
+    source.setSelectionRange(before.length + text.length, before.length + text.length);
+    saveEditor(source.value);
+    return;
+  }
+  rich.focus();
+  const selection = window.getSelection();
+  if (editorSelection && rich.contains(editorSelection.commonAncestorContainer)) {
+    selection.removeAllRanges();
+    selection.addRange(editorSelection);
+  }
+  if (selection.anchorNode?.parentElement?.closest("table")) {
+    notice("Sitúa el cursor fuera de la tabla para insertar otra.");
+    return;
+  }
+  document.execCommand("insertHTML", false, tableHtml(size));
+  tableForm.hidden = true;
+  saveVisualEdit();
+});
 let editorSelection;
 document.addEventListener("selectionchange", () => {
   const selection = window.getSelection();
@@ -409,12 +478,8 @@ for (const button of $$("[data-format]")) {
     }
     const format = button.dataset.format;
     if (format === "table") {
-      const current = selection.anchorNode?.parentElement?.closest("table");
-      if (current) {
-        notice("Sitúa el cursor fuera de la tabla para insertar otra.");
-        return;
-      }
-      document.execCommand("insertHTML", false, table);
+      openTableForm();
+      return;
     } else if (["p", "h2", "h3"].includes(format)) {
       document.execCommand("formatBlock", false, format);
     } else {

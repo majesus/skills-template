@@ -116,6 +116,17 @@
               <button type="button" data-format="insertOrderedList" title="Lista numerada" aria-label="Lista numerada">1. Lista</button>
               <button type="button" data-format="table" title="Insertar tabla">Tabla</button>
             </div>
+            <div id="md-tools" class="toolbar" role="group" aria-label="Formato" hidden>
+              <button type="button" id="md-table" title="Insertar tabla en Markdown">Tabla</button>
+            </div>
+            <form id="table-form" class="table-form" hidden>
+              <label for="table-cols">Columnas</label>
+              <input id="table-cols" type="number" min="1" max="8" value="3" inputmode="numeric">
+              <label for="table-rows">Filas de datos</label>
+              <input id="table-rows" type="number" min="1" max="20" value="3" inputmode="numeric">
+              <button type="submit" class="button button-small button-red">Insertar</button>
+              <button type="button" class="button button-small" id="table-cancel">Cancelar</button>
+            </form>
             <div id="rich-editor" class="rich-editor prose" contenteditable="true" role="textbox" aria-multiline="true" aria-label="Cuerpo de SKILL.md, editor visual"></div>
             <textarea id="source-editor" class="source-editor" aria-label="Cuerpo de SKILL.md, código Markdown" spellcheck="false" hidden></textarea>
           </div>
