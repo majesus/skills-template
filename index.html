@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Un taller para evaluar, redactar y empaquetar una Agent Skill.">
+  <meta name="description" content="Taller para decidir si una tarea merece una skill, redactar su SKILL.md y descargarla como ZIP listo para subir a Claude.">
   <meta name="theme-color" content="#f5f4ef">
   <title>Taller de Skills</title>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%23df2d22' d='M0 0h32v32H0z'/%3E%3Cpath fill='%23fff' d='M7 7h8v8H7zm10 0h8v8h-8zM7 17h8v8H7zm10 0h8v8h-8z'/%3E%3C/svg%3E">
@@ -14,9 +14,11 @@
   <script defer src="vendor/turndown-gfm.js"></script>
   <script defer src="vendor/jszip.js"></script>
   <script defer src="criteria.js"></script>
+  <script defer src="ejemplo.js"></script>
   <script defer src="app.js"></script>
 </head>
 <body>
+  <a class="skip-link" href="#taller">Saltar al taller</a>
   <header class="masthead">
     <div class="frame masthead-inner">
       <a class="brand" href="#identidad"><span class="mark" aria-hidden="true"></span>Taller de Skills</a>
@@ -29,7 +31,7 @@
       <div class="hero-copy">
         <p class="eyebrow"><span class="eyebrow-rule"></span> CONSTRUCTOR DE AGENT SKILLS</p>
         <h1 id="page-title">Construye<br>una skill<span>.</span></h1>
-        <p>Evalúa una tarea, convierte el procedimiento en instrucciones y descárgalo como una skill lista para compartir.</p>
+        <p>Decide si una tarea merece una skill, convierte el procedimiento en instrucciones y descárgalo como un ZIP listo para subir a Claude.</p>
       </div>
       <div class="hero-graphic" aria-hidden="true">
         <div class="graphic-grid">
@@ -40,7 +42,7 @@
       </div>
     </section>
 
-    <nav class="tabs" aria-label="Módulos del taller">
+    <nav class="tabs" id="taller" tabindex="-1" aria-label="Módulos del taller">
       <a href="#identidad" data-step="identidad"><span>01</span> Identidad</a>
       <a href="#decision" data-step="decision"><span>02</span> Test de decisión</a>
       <a href="#redaccion" data-step="redaccion"><span>03</span> Redacción</a>
@@ -58,7 +60,7 @@
           <div class="label-row"><label for="description">Descripción</label><span id="char-count" class="micro">0 / 1024</span></div>
           <textarea id="description" rows="4" maxlength="1024" placeholder="Redacta una nota semanal a partir de una tabla de ventas. Úsala cuando se pida resumir los indicadores de la semana." aria-describedby="desc-help"></textarea>
           <p id="desc-help" class="help">Indica qué hace y cuándo se usa. Si hay una petición parecida que debe quedar fuera, inclúyela.</p>
-          <div class="module-actions"><a class="button button-red" href="#decision">Continuar al test</a></div>
+          <div class="module-actions"><button type="button" class="button" data-load-sample>Cargar el ejemplo del seminario</button><a class="button button-red" href="#decision">Continuar al test</a></div>
         </section>
 
         <section id="decision" class="module" aria-labelledby="test-title" hidden>
@@ -82,7 +84,7 @@
 
         <section id="redaccion" class="module" aria-labelledby="editor-title" hidden>
           <h2 id="editor-title" tabindex="-1">Redacción de la skill</h2>
-          <p class="intro">Completa los seis apartados del procedimiento. El nombre y la descripción se añaden al encabezado del archivo al exportar.</p>
+          <p class="intro">Completa los seis apartados del procedimiento. El nombre y la descripción se añaden al encabezado del archivo (<span lang="en">frontmatter</span>) al exportar. Los cambios se guardan solos.</p>
           <div class="outline" aria-label="Apartados del procedimiento" id="outline"></div>
           <div class="guidance">
             <p class="micro" id="guide-step"></p>
@@ -90,6 +92,7 @@
             <p id="guide-info"></p>
             <p class="example-text" id="guide-example"></p>
             <button type="button" class="button button-small" id="find-section">Ir al apartado</button>
+            <button type="button" class="button button-small" id="restore-sections">Añadir los apartados que falten</button>
           </div>
           <div class="editor">
             <div class="editor-header">
@@ -121,8 +124,20 @@
           <h2 id="package-title" tabindex="-1">Archivos y ZIP</h2>
           <p class="intro">Añade los materiales que usará la skill. El ZIP incluye la carpeta principal, el archivo <code>SKILL.md</code> y las tres subcarpetas, aunque estén vacías.</p>
           <div id="file-folders"></div>
-          <details class="file-preview"><summary>Ver el SKILL.md completo</summary><pre id="complete-source"></pre></details>
-          <div class="module-actions"><button class="button button-red" type="button" data-export><span class="download-icon" aria-hidden="true">↓</span> Descargar ZIP</button></div>
+          <details class="file-preview"><summary>Ver el SKILL.md completo</summary><pre id="complete-source" tabindex="0"></pre></details>
+          <details class="install-guide">
+            <summary>Cómo probarla en Claude</summary>
+            <h3>Ruta A · Instalarla</h3>
+            <ol>
+              <li>Comprueba que está activado el ajuste <strong>Code execution and file creation</strong> (en algunas versiones, <em>Create and edit files</em>), en <em>Settings › Capabilities</em>.</li>
+              <li>Abre <em>Customize › Skills</em>, pulsa <strong>«+»</strong> y elige <strong>Upload a skill</strong>.</li>
+              <li>Sube el ZIP descargado sin descomprimirlo. La carpeta de la skill ya va como raíz del archivo, que es lo que Claude espera.</li>
+              <li>Prueba cada petición en un chat nuevo y comprueba que la skill se activa solo cuando debe.</li>
+            </ol>
+            <h3>Ruta B · Probarla sin instalar</h3>
+            <p>Copia el <code>SKILL.md</code> con el botón inferior, pégalo al inicio de un chat nuevo precedido de una indicación como «Sigue este procedimiento para la petición que te daré a continuación» y añade después la petición de prueba.</p>
+          </details>
+          <div class="module-actions"><button type="button" class="button" id="copy-skill">Copiar SKILL.md</button><button type="button" class="button" id="download-skill">Descargar SKILL.md</button><button class="button button-red" type="button" data-export><span class="download-icon" aria-hidden="true">↓</span> Descargar ZIP</button></div>
         </section>
       </div>
 
@@ -138,11 +153,24 @@
           </ul>
         </div>
         <p class="save-state" id="save-state"><span></span> Borrador guardado en este navegador</p>
+        <section class="panel" aria-labelledby="review-title">
+          <div class="rail-top"><h2 id="review-title">Revisión</h2><span class="type-tag" id="review-score">0 / 0</span></div>
+          <ul class="checks" id="checks"></ul>
+        </section>
+        <section class="panel" aria-labelledby="draft-title">
+          <div class="rail-top"><h2 id="draft-title">Borrador</h2></div>
+          <div class="draft-actions">
+            <button type="button" class="button button-small" data-load-sample>Cargar ejemplo</button>
+            <button type="button" class="button button-small" id="import-button">Importar ZIP o SKILL.md</button>
+            <input type="file" id="import-file" accept=".zip,.md,application/zip,text/markdown" hidden>
+            <button type="button" class="button button-small" id="new-draft">Empezar de nuevo</button>
+          </div>
+        </section>
       </aside>
     </div>
   </main>
 
-  <footer class="frame footer"><span>Taller de Skills</span><span>Los archivos se procesan en este navegador.</span></footer>
+  <footer class="frame footer"><span>Taller de Skills</span><span>Los archivos se procesan en este navegador y no se envían a ningún servidor.</span><a href="https://github.com/majesus/skills-template">Código fuente</a></footer>
   <div id="notice" class="notice" role="status" hidden></div>
 </body>
 </html>
