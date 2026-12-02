@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Un taller para evaluar, redactar y empaquetar una Agent Skill.">
+  <meta name="theme-color" content="#f5f4ef">
+  <title>Taller de Skills</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%23df2d22' d='M0 0h32v32H0z'/%3E%3Cpath fill='%23fff' d='M7 7h8v8H7zm10 0h8v8h-8zM7 17h8v8H7zm10 0h8v8h-8z'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="styles.css">
+  <script defer src="vendor/marked.js"></script>
+  <script defer src="vendor/purify.js"></script>
+  <script defer src="vendor/turndown.js"></script>
+  <script defer src="vendor/turndown-gfm.js"></script>
+  <script defer src="vendor/jszip.js"></script>
+  <script defer src="criteria.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <header class="masthead">
+    <div class="frame masthead-inner">
+      <a class="brand" href="#identidad"><span class="mark" aria-hidden="true"></span>Taller de Skills</a>
+      <button class="button button-dark" type="button" data-export><span class="download-icon" aria-hidden="true">↓</span> Descargar ZIP</button>
+    </div>
+  </header>
+
+  <main class="frame">
+    <section class="hero" aria-labelledby="page-title">
+      <div class="hero-copy">
+        <p class="eyebrow"><span class="eyebrow-rule"></span> CONSTRUCTOR DE AGENT SKILLS</p>
+        <h1 id="page-title">Construye<br>una skill<span>.</span></h1>
+        <p>Evalúa una tarea, convierte el procedimiento en instrucciones y descárgalo como una skill lista para compartir.</p>
+      </div>
+      <div class="hero-graphic" aria-hidden="true">
+        <div class="graphic-grid">
+          <div class="graphic-shape circle"></div><div class="graphic-shape square"></div>
+          <div class="graphic-shape quarter"></div><div class="graphic-shape ring"></div>
+        </div>
+        <span class="graphic-caption">SKILL.md</span>
+      </div>
+    </section>
+
+    <nav class="tabs" aria-label="Módulos del taller">
+      <a href="#identidad" data-step="identidad"><span>01</span> Identidad</a>
+      <a href="#decision" data-step="decision"><span>02</span> Test de decisión</a>
+      <a href="#redaccion" data-step="redaccion"><span>03</span> Redacción</a>
+      <a href="#paquete" data-step="paquete"><span>04</span> Archivos y ZIP</a>
+    </nav>
+
+    <div class="workbench">
+      <div class="modules">
+        <section id="identidad" class="module" aria-labelledby="identity-title">
+          <h2 id="identity-title" tabindex="-1">Identidad de la skill</h2>
+          <p class="intro">Define el nombre de la carpeta y la descripción que usará el asistente para decidir cuándo activar la skill.</p>
+          <label for="skill-name">Nombre</label>
+          <input id="skill-name" type="text" placeholder="lectura-kpi-ventas" maxlength="64" autocomplete="off" spellcheck="false" aria-describedby="name-help">
+          <p id="name-help" class="help">Hasta 64 caracteres. Usa minúsculas, números y guiones simples.</p>
+          <div class="label-row"><label for="description">Descripción</label><span id="char-count" class="micro">0 / 1024</span></div>
+          <textarea id="description" rows="4" maxlength="1024" placeholder="Redacta una nota semanal a partir de una tabla de ventas. Úsala cuando se pida resumir los indicadores de la semana." aria-describedby="desc-help"></textarea>
+          <p id="desc-help" class="help">Indica qué hace y cuándo se usa. Si hay una petición parecida que debe quedar fuera, inclúyela.</p>
+          <div class="module-actions"><a class="button button-red" href="#decision">Continuar al test</a></div>
+        </section>
+
+        <section id="decision" class="module" aria-labelledby="test-title" hidden>
+          <h2 id="test-title" tabindex="-1">¿Merece una skill?</h2>
+          <p class="intro">Responde pensando en una tarea concreta. El test sigue los criterios de la diapositiva 08 del seminario.</p>
+          <label for="example">Caso de partida</label>
+          <select id="example"><option value="">Tarea propia</option></select>
+          <label for="task">La tarea en una frase</label>
+          <input id="task" type="text" placeholder="Comentar el cuadro de mando de ventas cada lunes">
+          <p id="answered" class="micro question-progress"></p>
+          <div id="questions"></div>
+          <div id="verdict" class="verdict" aria-live="polite">
+            <div class="scale" aria-hidden="true"><div id="needle"></div></div>
+            <div class="scale-labels" aria-hidden="true"><span>PROMPT</span><span>SKILL</span></div>
+            <h3 id="verdict-title"></h3>
+            <p id="verdict-text"></p>
+            <p id="verdict-next"></p>
+          </div>
+          <div class="module-actions"><button type="button" class="button" id="reset-test">Reiniciar respuestas</button><a class="button button-red" href="#redaccion">Ir a redacción</a></div>
+        </section>
+
+        <section id="redaccion" class="module" aria-labelledby="editor-title" hidden>
+          <h2 id="editor-title" tabindex="-1">Redacción de la skill</h2>
+          <p class="intro">Completa los seis apartados del procedimiento. El nombre y la descripción se añaden al encabezado del archivo al exportar.</p>
+          <div class="outline" aria-label="Apartados del procedimiento" id="outline"></div>
+          <div class="guidance">
+            <p class="micro" id="guide-step"></p>
+            <h3 id="guide-title"></h3>
+            <p id="guide-info"></p>
+            <p class="example-text" id="guide-example"></p>
+            <button type="button" class="button button-small" id="find-section">Ir al apartado</button>
+          </div>
+          <div class="editor">
+            <div class="editor-header">
+              <strong>SKILL.md</strong>
+              <div class="segmented" aria-label="Modo de edición">
+                <button type="button" id="visual-mode" aria-pressed="true">Visual</button>
+                <button type="button" id="markdown-mode" aria-pressed="false">Markdown</button>
+              </div>
+            </div>
+            <div id="toolbar" class="toolbar" role="group" aria-label="Formato">
+              <button type="button" data-format="p" title="Párrafo" aria-label="Párrafo">¶</button>
+              <button type="button" data-format="h2" title="Epígrafe de nivel 2" aria-label="Epígrafe de nivel 2">H2</button>
+              <button type="button" data-format="h3" title="Epígrafe de nivel 3" aria-label="Epígrafe de nivel 3">H3</button>
+              <span class="tool-divider"></span>
+              <button type="button" data-format="bold" title="Negrita"><b>B</b><span class="sr-only">Negrita</span></button>
+              <button type="button" data-format="italic" title="Cursiva"><i>I</i><span class="sr-only">Cursiva</span></button>
+              <span class="tool-divider"></span>
+              <button type="button" data-format="insertUnorderedList" title="Lista con viñetas" aria-label="Lista con viñetas">• Lista</button>
+              <button type="button" data-format="insertOrderedList" title="Lista numerada" aria-label="Lista numerada">1. Lista</button>
+              <button type="button" data-format="table" title="Insertar tabla">Tabla</button>
+            </div>
+            <div id="rich-editor" class="rich-editor prose" contenteditable="true" role="textbox" aria-multiline="true" aria-label="Cuerpo de SKILL.md, editor visual"></div>
+            <textarea id="source-editor" class="source-editor" aria-label="Cuerpo de SKILL.md, código Markdown" spellcheck="false" hidden></textarea>
+          </div>
+          <div class="module-actions"><a class="button button-red" href="#paquete">Continuar a archivos</a></div>
+        </section>
+
+        <section id="paquete" class="module" aria-labelledby="package-title" hidden>
+          <h2 id="package-title" tabindex="-1">Archivos y ZIP</h2>
+          <p class="intro">Añade los materiales que usará la skill. El ZIP incluye la carpeta principal, el archivo <code>SKILL.md</code> y las tres subcarpetas, aunque estén vacías.</p>
+          <div id="file-folders"></div>
+          <details class="file-preview"><summary>Ver el SKILL.md completo</summary><pre id="complete-source"></pre></details>
+          <div class="module-actions"><button class="button button-red" type="button" data-export><span class="download-icon" aria-hidden="true">↓</span> Descargar ZIP</button></div>
+        </section>
+      </div>
+
+      <aside class="sidebar" aria-labelledby="package-map-title">
+        <div class="package-map">
+          <div class="rail-top"><h2 id="package-map-title">Estructura del ZIP</h2><span class="type-tag">.ZIP</span></div>
+          <ul class="tree">
+            <li class="tree-root"><span class="folder-icon" aria-hidden="true"></span><strong id="tree-name">mi-skill/</strong></li>
+            <li><span class="doc-icon" aria-hidden="true"></span><span>SKILL.md</span></li>
+            <li><span class="folder-icon" aria-hidden="true"></span><span>references/</span><span class="tree-count" id="count-references">0</span></li>
+            <li><span class="folder-icon" aria-hidden="true"></span><span>assets/</span><span class="tree-count" id="count-assets">0</span></li>
+            <li><span class="folder-icon" aria-hidden="true"></span><span>scripts/</span><span class="tree-count" id="count-scripts">0</span></li>
+          </ul>
+        </div>
+        <p class="save-state" id="save-state"><span></span> Borrador guardado en este navegador</p>
+      </aside>
+    </div>
+  </main>
+
+  <footer class="frame footer"><span>Taller de Skills</span><span>Los archivos se procesan en este navegador.</span></footer>
+  <div id="notice" class="notice" role="status" hidden></div>
+</body>
+</html>
